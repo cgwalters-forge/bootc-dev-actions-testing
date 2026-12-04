@@ -1,0 +1,19 @@
+name: Rebase
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  rebase:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/rebase')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: rebase-${{ github.event.issue.number }}
+    steps:
+      # The action under test, pinned to the head of cgwalters-forge/bootc-dev-actions#9.
+      - uses: cgwalters-forge/bootc-dev-actions/rebase@c03b7a949ae9a088bad272ed29bc9c08f60fd7d8
